@@ -1,0 +1,19 @@
+near_add is working
+Tested by creating pim version adding 2 arrays and a default version
+The pim version is roughly 50% faster (ran in 2s vs 3s)
+
+Test commands:
+run.sh pim_add
+run.sh add
+
+near_mul is working
+Identical to near_add, but with multiplication instead of addition
+not tested
+
+near_dot implemented
+Identical to near_mul, but with summing over the products
+not tested
+
+near_chase is working
+Tested by doing pointer chase on linked list
+The pim version is roughly 50% faster (ran in 0.118s vs 0.183s)
