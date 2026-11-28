@@ -13,7 +13,7 @@ int main() {
     pim_init();
 
     // simple element-wise sum of arrays
-    size_t n = (1UL << 31); // 4GB
+    size_t n = (1UL << 31);
     size_t bytes = n * sizeof(int);
 
     int *a = pim_alloc(bytes);
@@ -29,13 +29,20 @@ int main() {
 
     double start = get_time();
 
-    near_add(a, b, n);
+    near_add_i(a, a, b, n);
 
     double end = get_time();
     double add_time = (end - start);
 
     printf("Time doing add: %.2f\n", add_time);
 
-    pim_free(a, bytes);
-    pim_free(b, bytes);
+    // prevent compiler optimizing out the loop
+    long ck = 0; 
+    for (size_t i = 0; i < n; i += 4096) {
+        ck += a[i];
+    }
+    printf("checksum: %ld (expect %ld)\n", ck, 8L * ((n + 4095) / 4096));
+
+    pim_free(a);
+    pim_free(b);
 }

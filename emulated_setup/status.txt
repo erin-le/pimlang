@@ -8,11 +8,9 @@ run.sh add
 
 near_mul is working
 Identical to near_add, but with multiplication instead of addition
-not tested
 
 near_dot implemented
 Identical to near_mul, but with summing over the products
-not tested
 
 near_chase is working
 Tested by doing pointer chase on linked list

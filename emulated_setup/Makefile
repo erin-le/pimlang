@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -O0 -g -march=native -Wall -Werror
+CFLAGS = -O3 -g -march=native -Wall -Werror
 
 TARGETS = pim_add add pim_chase chase
 
@@ -12,10 +12,10 @@ pim_chase: pim_chase.o pim_ops.o
 	$(CC) $(CFLAGS) -o $@ $^ -lnuma
 
 add: add.o
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CC) $(CFLAGS) -o $@ $^ -lnuma
 
 chase: chase.o
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CC) $(CFLAGS) -o $@ $^ -lnuma
 
 pim_add.o: pim_add.c pim_ops.h timer.h
 pim_chase.o: pim_chase.c pim_ops.h timer.h

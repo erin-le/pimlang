@@ -2,6 +2,7 @@
 #include "timer.h"
 #include "pim_ops.h"
 #include <stdlib.h>
+#include <stddef.h>
 
 // tests linked list pointer chasing
 
@@ -26,7 +27,7 @@ int main() {
 
     double start = get_time();
 
-    struct node *b = near_chase((void **)a, n_nodes - 1, 4096 * sizeof(int));
+    struct node *b = near_chase((void **)a, n_nodes - 1, offsetof(struct node, next));
 
     double end = get_time();
     double add_time = (end - start);
@@ -38,7 +39,8 @@ int main() {
     for (size_t i = 0; i < n_nodes; i++) {
         struct node *tmp_node = cur_node;
         cur_node = cur_node->next;
-        pim_free(tmp_node, sizeof(struct node));
+        pim_free(tmp_node);
     }
+    pim_free(cur_node);
 
 }
